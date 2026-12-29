@@ -31,11 +31,11 @@ header>svg{position:absolute;inset:0;width:100%;height:100%}
 header .in{position:relative;display:flex;gap:16px;align-items:center;padding-block:16px}
 header img{width:92px;height:auto;flex:none}header h1{font-size:34px}
 header p{margin:4px 0 0;font-weight:500}header b{font-size:20px}
-#heim{margin-top:8px;background:#fff;color:#00682d;padding:6px 14px}
+#heim,#web{background:#fff;color:#00682d;padding:6px 14px}#web{display:inline-flex;align-items:center;min-height:44px;border-radius:10px;font-weight:600;text-decoration:none}
 #info{background:var(--gelb);color:#1c1a00;font-weight:600;padding:8px 0}#info button{background:#1c1a00;color:#fff}
 </style>
 <header><svg viewBox="0 0 800 130" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M610-10C620 60 690 50 670 90S560 110 540 150M672 85C730 80 760 110 830 100" fill="none" stroke="#8cc4eb" stroke-width="20" opacity=".55"/></svg>
-<div class="in"><img src="logo.png" alt="Logo Rheinflöten, Schützengilde Neuss, 2024" width="480" height="594"><div><h1>Getränkekasse</h1><p id="kopf">Kasse wird geladen …</p><button id="heim" hidden>Alle Events</button></div></div></header>
+<div class="in"><img src="logo.png" alt="Logo Rheinflöten, Schützengilde Neuss, 2024" width="480" height="594"><div><h1>Getränkekasse</h1><p id="kopf">Kasse wird geladen …</p><div class="row" style="margin-top:8px"><a id="web" href="index.html">← Zur Webseite</a><button id="heim" hidden>Alle Events</button></div></div></div></header>
 <div id="info" role="status" hidden><div class="in row"><span id="infoT" style="flex:1"></span><button id="nochmal">Erneut</button></div></div>
 
 <main>
@@ -46,7 +46,7 @@ header p{margin:4px 0 0;font-weight:500}header b{font-size:20px}
 </style>
 <section id="home" hidden>
 <form id="hForm" class="edit"><h2 style="grid-column:1/-1">Neues Event</h2><div><label for="hDat">Datum</label><input id="hDat" type="date"></div><div><label for="hName">Name</label><input id="hName" maxlength="60" autocomplete="off" placeholder="z. B. Frühschoppen Weihnachten"></div><div id="hK" style="grid-column:1/-1" hidden><label for="hKarte">Getränkekarte</label><select id="hKarte"></select></div><button class="pri">Anlegen und öffnen</button><p class="mut" style="margin:10px 0 0">Ein neues Event startet bei null: ohne Namen, Striche und Guthaben. Die Namen gibst du im nächsten Schritt ein. Ist bei gleichen Namen noch etwas offen, fragt die Kasse, ob du es übernehmen willst.</p><p id="hErr" class="rot" role="alert" style="margin:6px 0 0"></p></form>
-<p style="margin-top:18px"><a href="index.html" style="color:var(--link);font-weight:600">Zur Webseite der Rheinflöten</a></p><h2>Gespeicherte Events</h2><div id="hList"></div><button id="jAuf" style="width:100%;margin-top:14px;min-height:52px">Jahresübersicht</button>
+<h2>Gespeicherte Events</h2><div id="hList"></div><button id="jAuf" style="width:100%;margin-top:14px;min-height:52px">Jahresübersicht</button>
 <details id="hWeg" style="margin-top:22px" hidden><summary style="min-height:44px;cursor:pointer;font-weight:600"></summary><div></div></details>
 </section>
 
