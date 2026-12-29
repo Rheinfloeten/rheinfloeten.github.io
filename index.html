@@ -23,7 +23,8 @@ button{font:inherit;font-weight:600;color:inherit;min-height:44px;border:1.5px s
 .gold{display:inline-flex;align-items:center;min-height:54px;padding:12px 24px;border-radius:12px;background:var(--gelb);color:#1c1a00;font-weight:700;font-size:18px;text-decoration:none}
 :focus-visible{outline:3px solid #4aa3df;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style></head><body>
+body[data-m=""]>:is(nav,header,main,footer){display:none}body:not([data-m=""])>.start{display:none}body[data-m=z] .nur-s{display:none!important}
+</style></head><body data-m="">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="gr" x1="0" x2="1"><stop offset="0" stop-color="#4fae5b"/><stop offset="1" stop-color="#2c8740"/></linearGradient>
@@ -44,6 +45,11 @@ button{font:inherit;font-weight:600;color:inherit;min-height:44px;border:1.5px s
 <g id="uni"><g transform="rotate(2 106 250)"><path d="M99 402l3-190h9l3 190q-7 8-15 0z" fill="#8a5a32"/><path d="M112 196q16 70 1 150" fill="none" stroke="#4b2c17" stroke-width="4"/><path d="M104 62h5v154h-5z" fill="#b9c2c8"/><path d="M106 66q-20-6-18-26 16 2 18 20 0-20 16-28 8 18-10 32z" fill="#1f6b34"/></g><use href="#rock"/></g>
 <g id="charge"><path d="M280 378l13 178" stroke="#1b1f22" stroke-width="5" stroke-linecap="round"/><path d="M292 548l1 10" stroke="#e0a92e" stroke-width="5" stroke-linecap="round"/><use href="#rock"/><path d="M272 368q14-11 21 6" fill="none" stroke="#e0a92e" stroke-width="4.5" stroke-linecap="round"/>
 <g fill="#ffc400" stroke="#8a6212" stroke-width=".8"><path d="M170 170l9-4-2 14-8 3zM230 170l-9-4 2 14 8 3z"/></g></g>
+<g id="gast"><path d="M286 196l34-150" stroke="#8a5a32" stroke-width="7" stroke-linecap="round"/><path d="M318 48q40-16 74 4l-8 34q-34-18-74-2z" fill="#fff"/><path d="M314 66q38-16 74 2l-4 18q-34-18-74-2z" fill="#0a9442"/>
+<path d="M150 372v190h45l5-150 5 150h45V372z" fill="#2b4a6b"/><path d="M137 574q2-14 20-14h38v14zM263 574q-2-14-20-14h-38v14z" fill="#3a2a20"/><path d="M152 172q-30 10-36 56l-6 92 26 4 14-70zM244 172q24 8 40 34l14-22 22 14-26 56q-10 14-26 2l-30-28z" fill="currentColor"/>
+<path d="M148 176q26-18 52-18t52 18l8 204q-60 14-120 0z" fill="currentColor"/><path d="M200 158q30 0 52 18l8 204q-30 7-60 7z" opacity=".13"/><circle cx="123" cy="334" r="15" fill="#efc3a2"/><circle cx="294" cy="190" r="16" fill="#efc3a2"/>
+<path d="M186 134h28v32q-14 10-28 0z" fill="#d9a583"/><ellipse cx="200" cy="108" rx="31" ry="38" fill="#efc3a2"/></g>
+<path id="haar1" d="M166 112q-6-56 34-56t34 56q-6-28-20-32-26 8-40 2-6 10-8 30z"/><path id="haar2" d="M164 156q-14-104 36-102 50-2 36 102l-10-8q8-50-10-68-24 12-34 6-16 18-8 62z"/>
 <g id="abend"><use href="#beine"/><path d="M152 170q-24 6-30 40l-10 112 3 52h26l5-52 8-90zM248 170q24 6 30 40l10 112-3 52h-26l-5-52-8-90z" fill="#16191c"/>
 <path d="M116 372h24q3 24-9 30-17 0-15-30zM284 372h-24q-3 24 9 30 17 0 15-30z" fill="#efc3a2"/><path d="M150 170q24-12 34-15h32q10 3 34 15l12 160-4 58q-58 12-116 0l-4-58z" fill="url(#sw)"/><use href="#hemd"/>
 <path d="M184 154l-18 20-8 32 17 3 25 43v-16zM216 154l18 20 8 32-17 3-25 43v-16z" fill="#0b0d0e"/><path d="M200 250v140" stroke="#0b0d0e" stroke-width="2.5"/><g fill="#5c666d"><circle cx="207" cy="272" r="4"/><circle cx="207" cy="306" r="4"/></g>
@@ -51,7 +57,21 @@ button{font:inherit;font-weight:600;color:inherit;min-height:44px;border:1.5px s
 </defs></svg>
 
 <style>
-nav{position:sticky;top:0;z-index:5;background:var(--gruen);color:#fff}nav .in{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}nav a{flex:none;color:#fff;text-decoration:none;font-weight:600;padding:12px 10px;min-height:48px}nav a:first-child{padding-left:0}
+.start{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:100dvh;min-height:540px;overflow:hidden}
+.start>button{position:relative;border:0;border-radius:0;padding:0;overflow:hidden;color:#fff;background:#007a35}.start>button:first-of-type{background:#9fd0f0;color:#0b2a1a}
+.start svg{position:absolute;inset:0;width:100%;height:100%}.start .oben{height:clamp(90px,17vh,170px)}.start .unten{top:auto;height:50%}.start>button:focus-visible{outline-offset:-6px;outline-color:#ffc400;outline-width:5px}
+.start .t{position:absolute;inset:clamp(180px,33vh,320px) 0 auto;padding:0 12px;font:800 clamp(25px,3.4vw,54px)/1.04 Rokkitt,Rockwell,serif}.start .t i{display:table;margin:14px auto 0;padding:9px 20px;border-radius:99px;background:#ffc400;color:#1c1a00;font:700 17px/1.4 Barlow,sans-serif}
+.start>img{position:absolute;z-index:2;top:clamp(16px,3vh,34px);left:50%;translate:-50%;height:clamp(150px,27vh,260px);width:auto;pointer-events:none;filter:drop-shadow(0 8px 14px #0006)}
+.start::before{content:"";position:absolute;z-index:1;inset:0 auto 0 50%;width:8px;margin-left:-4px;background:#ffc400}
+#pw{border:0;border-radius:18px;padding:24px;width:min(420px,calc(100vw - 32px));background:var(--bg);color:var(--ink)}#pw::backdrop{background:#000a}#pw label{display:block;font-weight:600;margin:14px 0 6px}#pw input{font:inherit;width:100%;min-height:50px;padding:8px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:inherit}#pw h2{font-size:32px;margin-bottom:10px}#pw button{width:100%;border-radius:12px;min-height:50px;margin-top:12px}#pw .los{background:var(--gruen);border-color:var(--gruen);color:#fff}
+</style>
+<div class="start"><h1 style="position:absolute;clip-path:inset(50%);height:1px;overflow:hidden">Schützenzug Rheinflöten</h1><img src="logo.png" alt="Wappen der Rheinflöten, Schützengilde Neuss, 2024" width="480" height="594">
+<button id="alsZ"><svg viewBox="0 0 600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="90" cy="120" r="52" fill="#ffe08a"/><path d="M0 690h600v210H0z" fill="#e9d9b8"/><g fill="#7fb4d8"><path d="M215 520h190v180H215z"/><path d="M232 520q0-104 78-112 78 8 78 112z"/><path d="M303 376h14v36h-14zM60 580l24-96 24 96v120H60zM490 600h90v100h-90z"/></g><g id="gaeste"></g></svg><svg class="oben" viewBox="0 0 600 130" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M0 14q150 74 300 20t300 10" fill="none" stroke="#fff" stroke-width="3"/><g id="wimpel"></g></svg><span class="t">Ich bin Zuschauer<i>Zur Webseite</i></span></button>
+<button id="alsS"><svg viewBox="0 0 600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M430-20c20 190-210 230-160 430s330 150 400 190" fill="none" stroke="#8cc4eb" stroke-width="64" opacity=".28"/></svg><svg class="unten" viewBox="0 0 600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 376h600v44H0z" fill="#ffc400"/><use href="#uni" transform="translate(-30 100) scale(.5)"/><use href="#uni" transform="translate(430 100) scale(.5)"/><use href="#uni" transform="translate(188 74) scale(.56)"/></svg><span class="t">Ich bin Rheinflöten Schütze<i>Mit Passwort</i></span></button></div>
+<dialog id="pw" aria-labelledby="pwH"><form id="kForm"><h2 id="pwH">Für die Rheinflöten</h2><p id="pwT" role="status"></p><input type="text" name="username" autocomplete="username" value="Rheinflöten" hidden><label for="kPass">Passwort des Zuges</label><input id="kPass" type="password" autocomplete="current-password" required><button class="los">Weiter</button><button type="button" id="pwZu">Zurück</button></form></dialog>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--gruen);color:#fff}nav .in{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}nav a{flex:none;color:#fff;text-decoration:none;font-weight:600;padding:12px 10px;min-height:48px}
 .hero{position:relative;background:var(--gruen);color:#fff;overflow:hidden}
 .hero .fluss{position:absolute;inset:0;width:100%;height:100%}
 .hero .in{position:relative;display:grid;grid-template-columns:min(34%,250px) minmax(0,1fr);gap:clamp(18px,5vw,64px);align-items:center;padding-top:28px;padding-bottom:18px}
@@ -61,7 +81,7 @@ h1{font-size:clamp(23px,4.4vw,38px)}#tage{font:800 clamp(82px,21vw,190px)/.86 Ro
 .hero p{margin:10px 0 0;font-weight:600;font-size:clamp(17px,2.4vw,21px)}#rest{font-weight:400}.insta{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;padding:6px 16px;border-radius:99px;background:#fff;color:#00682d;font-weight:700;font-size:16px;text-decoration:none}
 .reihe{position:relative;display:block;width:100%;height:clamp(150px,25vw,250px)}
 </style>
-<nav aria-label="Seite"><div class="in"><a href="#termine">Termine</a><a href="#kasse">Kasse</a><a href="#uniform">Uniform</a><a href="#kalender">Kalender</a><a href="#fest">Schützenfest</a></div></nav>
+<nav aria-label="Seite"><div class="in"><a class="nur-s" href="#termine">Termine</a><a class="nur-s" href="#kasse">Kasse</a><a href="#uniform">Uniform</a><a href="#kalender">Kalender</a><a href="#fest">Schützenfest</a></div></nav>
 <header class="hero">
 <svg class="fluss" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#8cc4eb" stroke-width="58" opacity=".32"><path d="M760-40C770 120 610 170 640 330S900 470 1060 480"/><path d="M640 330C520 300 380 350-60 330"/></g></svg>
 <div class="in"><img src="logo.png" alt="Wappen der Rheinflöten, Schützengilde Neuss, 2024" width="480" height="594">
@@ -74,19 +94,18 @@ h1{font-size:clamp(23px,4.4vw,38px)}#tage{font:800 clamp(82px,21vw,190px)/.86 Ro
 .zwei{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-bottom:22px}
 .ter{display:grid;grid-template-columns:104px minmax(0,1fr);border-radius:16px;overflow:hidden;background:var(--blau)}
 .ter time{background:var(--gelb);color:#1c1a00;text-align:center;padding:16px 6px;font-weight:600;line-height:1.2}.ter time b{display:block;font:800 60px/.95 Rokkitt,serif}
-.ter div{padding:16px 18px}.ter p{margin:6px 0 0}@media(max-width:460px){.ter{grid-template-columns:86px minmax(0,1fr)}.ter div{padding:16px 12px}.ter h3{font-size:21px;hyphens:auto}.ter time b{font-size:50px}}
+.ter div{padding:16px 18px}.ter p{margin:6px 0 0}#zugAlle{margin-bottom:22px}#zugAlle ul{list-style:none;margin:8px 0 0;padding:0}#zugAlle li{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}#zugAlle small{display:block;font-size:15px;color:var(--mut)}@media(max-width:460px){.ter{grid-template-columns:86px minmax(0,1fr)}.ter div{padding:16px 12px}.ter h3{font-size:21px;hyphens:auto}.ter time b{font-size:50px}}
 </style>
-<section class="band" id="termine"><div class="in"><h2>Die nächsten zwei Termine</h2><div class="zwei" id="naechste"></div>
+<section class="band nur-s" id="termine"><div class="in"><h2>Die nächsten zwei Termine</h2><div class="zwei" id="naechste"></div><div id="zugAlle"></div>
 <p>Alle Zugtermine stehen in Spond. Dort sagst du auch zu oder ab.</p><a class="gold" id="spond" href="https://spond.com/landing" rel="noopener">Spond-App öffnen</a></div></section>
 
 <style>
 #kasse{background:light-dark(#edf6ef,#0d2416)}.wahl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
 .kopfz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-block:2px solid var(--ink);padding:14px 0;margin-bottom:6px}.kopfz b{display:block;font:800 clamp(26px,6vw,42px)/1 Rokkitt,serif}.kopfz span{font-size:15px;color:var(--mut)}
 .leute{list-style:none;margin:0;padding:0;columns:2 340px;column-gap:48px}.leute li{break-inside:avoid;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:12px 0;border-bottom:1px solid var(--line)}
-.leute b{font-size:20px;line-height:1.25}.leute small{font-size:15px;color:var(--mut)}.leute li>:nth-child(even){text-align:right}#kForm label{display:block;font-weight:600;margin-bottom:6px}#kForm div{display:flex;flex-wrap:wrap;gap:10px}#kForm input{font:inherit;min-height:48px;flex:1 1 220px;max-width:340px;padding:8px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:inherit}#kForm button{border-radius:12px;background:var(--gruen);border-color:var(--gruen);color:#fff}
-.neg{color:var(--rot)}.pos{color:var(--plus)}
+.leute b{font-size:20px;line-height:1.25}.leute small{font-size:15px;color:var(--mut)}.leute li>:nth-child(even){text-align:right}.neg{color:var(--rot)}.pos{color:var(--plus)}
 </style>
-<section class="band" id="kasse"><div class="in"><h2>Getränkekasse</h2><div class="wahl" id="kWahl" role="group" aria-label="Event auswählen"></div><p id="kInfo" class="mut" role="status">Der Stand wird geladen …</p><form id="kForm" hidden><input type="text" name="username" autocomplete="username" value="Rheinflöten" hidden><label for="kPass">Passwort des Zuges</label><div><input id="kPass" type="password" autocomplete="current-password" required><button>Kassenstand anzeigen</button></div></form><div id="kInh"></div></div></section>
+<section class="band nur-s" id="kasse"><div class="in"><h2>Getränkekasse</h2><div class="wahl" id="kWahl" role="group" aria-label="Event auswählen"></div><p id="kInfo" class="mut" role="status">Der Stand wird geladen …</p><div id="kInh"></div></div></section>
 
 <style>
 .uni{display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:clamp(20px,5vw,64px);align-items:center}.uni svg{width:100%;height:auto;display:block;background:var(--blau);border-radius:16px}
@@ -109,9 +128,9 @@ dl{margin:0}dl div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12
 @media(max-width:460px){.tage div{font-size:15px}}
 </style>
 <section class="band" id="fest"><div class="in"><h2>Neusser Bürger-Schützenfest 2027</h2><div class="tage"><div><b>28.</b>Samstag</div><div><b>29.</b>Sonntag</div><div><b>30.</b>Montag</div><div><b>31.</b>Dienstag</div></div>
-<p>Unser Ablauf mit Antrittszeiten und Treffpunkten steht hier kurz vor dem Fest.</p><p>Mehr zum Fest: <a href="https://www.schuetzenfest-neuss.com/" target="_blank" rel="noopener">schuetzenfest-neuss.com</a></p><p>Unser Korps: <a href="https://schuetzengildeneuss.de/" target="_blank" rel="noopener">schuetzengildeneuss.de</a></p></div></section>
+<p class="nur-s">Unser Ablauf mit Antrittszeiten und Treffpunkten steht hier kurz vor dem Fest.</p><p>Mehr zum Fest: <a href="https://www.schuetzenfest-neuss.com/" target="_blank" rel="noopener">schuetzenfest-neuss.com</a></p><p>Unser Korps: <a href="https://schuetzengildeneuss.de/" target="_blank" rel="noopener">schuetzengildeneuss.de</a></p></div></section>
 </main>
-<footer><div class="in"><span>Schützenzug Rheinflöten, Schützengilde Neuss</span><a href="https://www.instagram.com/rheinfloeten/" target="_blank" rel="noopener">Instagram</a><a id="wart" href="kasse.html" hidden>Für den Kassenwart</a></div></footer>
+<footer><div class="in"><span>Schützenzug Rheinflöten, Schützengilde Neuss</span><a href="https://www.instagram.com/rheinfloeten/" target="_blank" rel="noopener">Instagram</a><a class="nur-s" href="kasse.html">Für den Kassenwart</a><a href="./" id="wechsel">Ansicht wechseln</a><a class="nur-s" href="./" id="ab">Abmelden</a></div></footer>
 
 <script src="config.js"></script>
 <script>{
@@ -134,8 +153,8 @@ const GILDE=[['2027-01-06',VO,'','',1],['2027-01-14',TR,'','',1],['2027-01-15','
 ['2027-10-07',TR,'','',1],['2027-10-09','Herbstkorpsschießen','13:00','Scheibendamm'],
 ['2027-11-10',VO,'','',1],['2027-11-11',TR,'','',1],['2027-11-26','Letzte Chargiertenversammlung','','',1],
 ['2027-12-09',TR,'','',1]];
-/* Eigene Zugtermine im selben Format. Sie erscheinen mit bei den nächsten zwei Terminen. */
-const ZUG=[['2026-12-31','Silvester Frühschoppen','11:00','Im neuen Marienbildchen, Neustraße, Neuss'],['2027-01-30','Zugevent','14:00','Infos folgen']];
+/* Zugtermine sind intern. Sie kommen erst nach der Anmeldung aus der Datenbank, im selben Format wie GILDE. */
+let ZUG=[];
 
 /* Countdown: Festbeginn ist der Samstag vor dem letzten Sonntag im August */
 const fest=y=>{const d=new Date(y,7,31);d.setDate(31-d.getDay()-1);return d};
@@ -152,6 +171,7 @@ function termine(){
   const h=new Date();h.setHours(0,0,0,0);
   const N=[...GILDE,...ZUG].filter(t=>!t[4]&&tag(t[5]||t[0])>=h).sort((a,b)=>a[0]<b[0]?-1:1).slice(0,2);
   $('naechste').innerHTML=N.map(t=>{const d=tag(t[0]);return`<article class="ter"><time datetime="${t[0]}">${TAG[d.getDay()].slice(0,2)}<b>${d.getDate()}.</b>${MON[d.getMonth()]}</time><div><h3>${esc(t[1])}</h3><p>${t[2]?esc(t[2])+' Uhr':'Uhrzeit folgt'}${t[3]?'<br>'+esc(t[3]):''}</p></div></article>`}).join('')||'<p>Die neuen Termine folgen, sobald der nächste Gildekalender da ist.</p>';
+  const Z=ZUG.filter(t=>tag(t[0])>=h);$('zugAlle').innerHTML=Z.length?`<h3>Unsere Zugtermine</h3><ul>${Z.map(t=>{const d=tag(t[0]);return`<li><b class="num">${TAG[d.getDay()].slice(0,2)} ${d.getDate()}. ${MON[d.getMonth()].slice(0,3)}${MON[d.getMonth()].length>3?'.':''} ${d.getFullYear()}</b><span>${esc(t[1])}<small>${esc([t[2]&&t[2]+' Uhr',t[3]].filter(Boolean).join(', '))}</small></span></li>`}).join('')}</ul>`:'';
   const nur=$('f1').getAttribute('aria-pressed')==='true';
   $('monate').innerHTML=MON.map((m,i)=>{const L=GILDE.filter(t=>tag(t[0]).getMonth()===i&&!(nur&&t[4]));return L.length?`<section><h3>${m}</h3><ul>${L.map(t=>{const d=tag(t[0]);return`<li class="${tag(t[5]||t[0])<h?'alt':''}"><b class="num">${TAG[d.getDay()].slice(0,2)} ${d.getDate()}.</b><span>${esc(t[1])}${t[2]||t[3]?`<small>${esc([t[2]&&t[2]+' Uhr',t[3]].filter(Boolean).join(', '))}</small>`:''}</span></li>`}).join('')}</ul></section>`:''}).join('')}
 const drueck=(a,b)=>{$(a).setAttribute('aria-pressed',true);$(b).setAttribute('aria-pressed',false)};
@@ -185,29 +205,38 @@ function kasse(){
   if(!E.some(e=>e.id===wahl))wahl=E[0].id;
   $('kWahl').innerHTML=E.map(e=>`<button data-e="${esc(e.id)}" aria-pressed="${e.id===wahl}">${esc(e.n)}</button>`).join('');
   const e=E.find(x=>x.id===wahl),P=e.p,g=P.reduce((s,x)=>s+x.g,0),gut=P.reduce((s,x)=>s+Math.max(0,x.s),0),sch=P.reduce((s,x)=>s+Math.min(0,x.s),0),st=new Date(K.t);
-  $('kInfo').textContent=datum(e.d)+(e.o?', '+e.o:'')+'. '+(FB?'':'Vorschau, ')+`Stand ${st.toLocaleDateString('de-DE')}, ${st.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})} Uhr`;
+  $('kInfo').textContent=datum(e.d)+(e.o?', '+e.o:'')+'. '+`Stand ${st.toLocaleDateString('de-DE')}, ${st.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})} Uhr`;
   $('kInh').innerHTML=P.length?`<div class="kopfz num"><div><b>${g}</b><span>${g===1?'Getränk':'Getränke'}</span></div><div><b class="pos">${eur(gut)}</b><span>Guthaben</span></div><div><b class="neg">${eur(-sch)}</b><span>Schulden</span></div></div><ul class="leute num">${P.map(x=>`<li><b>${esc(x.n)}</b><b class="${x.s<0?'neg':x.s>0?'pos':''}">${eur(Math.abs(x.s))}</b><small>${+x.g} ${x.g===1?'Getränk':'Getränke'}</small><small>${x.s<0?'Schulden':x.s>0?'Guthaben':'ausgeglichen'}</small></li>`).join('')}</ul>`:'<p>Für dieses Event gibt es noch keine Buchungen.</p>'}
 $('kWahl').onclick=e=>{const b=e.target.closest('[data-e]');if(b){wahl=b.dataset.e;kasse();$('kWahl').querySelector('[aria-pressed=true]').focus()}};
 /* Anmeldung mit dem gemeinsamen Passwort. Auf dem Handy bleibt nur ein Erneuerungsschlüssel gespeichert, nie das Passwort. */
 const MERK='rheinfloeten-zug';let merk='',tok='',bis=0;try{merk=localStorage.getItem(MERK)||''}catch{}
 const setz=r=>{merk=r;try{r?localStorage.setItem(MERK,r):localStorage.removeItem(MERK)}catch{}};
 const post=(u,b)=>fetch(u+'?key='+FB.apiKey,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(b)});
-const frage=t=>{K=null;letzter='';tok='';$('kWahl').innerHTML=$('kInh').innerHTML='';$('kForm').hidden=false;$('kInfo').textContent=t};
+/* Ansichten: '' = Auswahl, z = Zuschauer, s = Schütze */
+const modus=()=>document.body.dataset.m;
+const zeige=m=>{document.body.dataset.m=m;if(m!=='s'){K=null;letzter='';ZUG=[];termine();$('kWahl').innerHTML=$('kInh').innerHTML='';$('kInfo').textContent='Der Stand wird geladen …'}else lade()};
+const geh=m=>{history.pushState({m},'',location.pathname);zeige(m);scrollTo({top:0,behavior:'instant'})};
+const frage=t=>{if(modus())geh('');$('pwT').textContent=t;if(!$('pw').open)$('pw').showModal();$('kPass').focus()};
+const schuetze=()=>merk?geh('s'):frage('Einmal eingeben, danach merkt sich dein Handy die Anmeldung.');
+$('alsZ').onclick=()=>geh('z');$('alsS').onclick=schuetze;$('pwZu').onclick=()=>$('pw').close();
+$('wechsel').onclick=e=>{e.preventDefault();geh('')};$('ab').onclick=e=>{e.preventDefault();setz('');tok='';geh('')};
+addEventListener('popstate',e=>{if(e.state)zeige(e.state.m==='s'&&!merk?'':e.state.m)});
 async function lade(){
-  try{let j;
-    if(FB){
-      if(!merk)return frage('Nur für die Rheinflöten. Du gibst das Passwort einmal ein, danach merkt sich dein Handy die Anmeldung.');
-      if(!tok||Date.now()>bis){const r=await post('https://securetoken.googleapis.com/v1/token',{grant_type:'refresh_token',refresh_token:merk});if(r.status===400){setz('');return frage('Bitte gib das Passwort noch einmal ein.')}if(!r.ok)throw r.status;const d=await r.json();tok=d.id_token;bis=Date.now()+(d.expires_in-120)*1e3;setz(d.refresh_token)}
-      const r=await fetch(`https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents/oeffentlich/stand`,{cache:'no-store',headers:{Authorization:'Bearer '+tok}});
-      $('kForm').hidden=true;if(r.status===401)tok='';if(r.status===404||r.status===403){if(!K)$('kInfo').textContent='Der Kassenstand wird gerade eingerichtet und steht bald hier.';return}if(!r.ok)throw r.status;j=(await r.json()).fields.json.stringValue}
-    else{const r=await fetch('vorschau.json').catch(()=>null);if(!r?.ok){$('kInfo').textContent='Der Kassenstand wird gerade eingerichtet und steht bald hier.';return}j=await r.text()}
-    if(j!==letzter){letzter=j;K=JSON.parse(j);kasse()}
+  try{
+    if(!tok||Date.now()>bis){const r=await post('https://securetoken.googleapis.com/v1/token',{grant_type:'refresh_token',refresh_token:merk});if(r.status===400){setz('');return frage('Bitte gib das Passwort noch einmal ein.')}if(!r.ok)throw r.status;const d=await r.json();tok=d.id_token;bis=Date.now()+(d.expires_in-120)*1e3;setz(d.refresh_token)}
+    const r=await fetch(`https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents/oeffentlich/stand`,{cache:'no-store',headers:{Authorization:'Bearer '+tok}});
+    if(r.status===401)tok='';if(r.status===404||r.status===403){if(!K)$('kInfo').textContent='Der Kassenstand wird gerade eingerichtet und steht bald hier.';return}if(!r.ok)throw r.status;
+    const j=(await r.json()).fields.json.stringValue;
+    if(j!==letzter&&modus()==='s'){letzter=j;K=JSON.parse(j);ZUG=K.zug||[];termine();kasse()}
   }catch{if(!K)$('kInfo').textContent='Der Stand ist gerade nicht erreichbar. Bitte später noch einmal öffnen.'}}
-$('kForm').onsubmit=async e=>{e.preventDefault();$('kInfo').textContent='Einen Moment …';
+$('kForm').onsubmit=async e=>{e.preventDefault();$('pwT').textContent='Einen Moment …';
   try{const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+FB.apiKey,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:window.RHEINFLOETEN.zug,password:$('kPass').value,returnSecureToken:true})}),d=await r.json();
-    if(!r.ok)return $('kInfo').textContent=/TOO_MANY/.test(d.error?.message)?'Zu viele Versuche. Bitte warte ein paar Minuten.':'Das Passwort stimmt nicht.';
-    setz(d.refreshToken);tok=d.idToken;bis=Date.now()+(d.expiresIn-120)*1e3;$('kPass').value='';lade()
-  }catch{$('kInfo').textContent='Keine Verbindung. Bitte versuche es noch einmal.'}};
-lade();if(FB){$('wart').hidden=false;setInterval(()=>{if(!document.hidden&&merk)lade()},20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&merk)lade()})}
+    if(!r.ok)return $('pwT').textContent=/TOO_MANY/.test(d.error?.message)?'Zu viele Versuche. Bitte warte ein paar Minuten.':'Das Passwort stimmt nicht.';
+    setz(d.refreshToken);tok=d.idToken;bis=Date.now()+(d.expiresIn-120)*1e3;$('kPass').value='';$('pw').close();geh('s')
+  }catch{$('pwT').textContent='Keine Verbindung. Bitte versuche es noch einmal.'}};
+$('wimpel').innerHTML=Array.from({length:12},(_,i)=>{const x=20+i*50,y=[22,36,48,55,55,50,41,33,29,30,34,39][i];return`<path d="M${x} ${y}h30l-15 34z" fill="${i%2?'#fff':'#0a9442'}"/>`}).join('');
+$('gaeste').innerHTML=[[-70,560,.5,'#d9583b','#5a3520',1],[330,556,.5,'#6a4c93','#2c2018',2],[130,540,.52,'#ffc400','#c98b3c',2],[-40,640,.6,'#1f7ab8','#2c2018',2],[330,640,.6,'#e8e2d2','#8a5a32',1],[140,670,.62,'#c8372d','#3a2a20',1]].map(([x,y,q,c,h,n])=>`<g transform="translate(${x} ${y}) scale(${q})" style="color:${c}"><use href="#gast"/><use href="#haar${n}" fill="${h}"/></g>`).join('');
+const direkt=location.hash==='#schuetze';history.replaceState({m:''},'',location.pathname);if(direkt)schuetze();
+setInterval(()=>{if(!document.hidden&&modus()==='s'&&merk)lade()},20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&modus()==='s'&&merk)lade()});
 }</script>
 </body></html>

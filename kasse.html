@@ -35,7 +35,7 @@ header p{margin:4px 0 0;font-weight:500}header b{font-size:20px}
 #info{background:var(--gelb);color:#1c1a00;font-weight:600;padding:8px 0}#info button{background:#1c1a00;color:#fff}
 </style>
 <header><svg viewBox="0 0 800 130" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M610-10C620 60 690 50 670 90S560 110 540 150M672 85C730 80 760 110 830 100" fill="none" stroke="#8cc4eb" stroke-width="20" opacity=".55"/></svg>
-<div class="in"><img src="logo.png" alt="Logo Rheinflöten, Schützengilde Neuss, 2024" width="480" height="594"><div><h1>Getränkekasse</h1><p id="kopf">Kasse wird geladen …</p><div class="row" style="margin-top:8px"><a id="web" href="index.html">← Zur Webseite</a><button id="heim" hidden>Alle Events</button></div></div></div></header>
+<div class="in"><img src="logo.png" alt="Logo Rheinflöten, Schützengilde Neuss, 2024" width="480" height="594"><div><h1>Getränkekasse</h1><p id="kopf">Kasse wird geladen …</p><div class="row" style="margin-top:8px"><a id="web" href="index.html#schuetze">← Zur Webseite</a><button id="heim" hidden>Alle Events</button></div></div></div></header>
 <div id="info" role="status" hidden><div class="in row"><span id="infoT" style="flex:1"></span><button id="nochmal">Erneut</button></div></div>
 
 <main>
@@ -47,6 +47,8 @@ header p{margin:4px 0 0;font-weight:500}header b{font-size:20px}
 <section id="home" hidden>
 <form id="hForm" class="edit"><h2 style="grid-column:1/-1">Neues Event</h2><div><label for="hDat">Datum</label><input id="hDat" type="date"></div><div><label for="hName">Name</label><input id="hName" maxlength="60" autocomplete="off" placeholder="z. B. Frühschoppen Weihnachten"></div><div id="hK" style="grid-column:1/-1" hidden><label for="hKarte">Getränkekarte</label><select id="hKarte"></select></div><button class="pri">Anlegen und öffnen</button><p class="mut" style="margin:10px 0 0">Ein neues Event startet bei null: ohne Namen, Striche und Guthaben. Die Namen gibst du im nächsten Schritt ein. Ist bei gleichen Namen noch etwas offen, fragt die Kasse, ob du es übernehmen willst.</p><p id="hErr" class="rot" role="alert" style="margin:6px 0 0"></p></form>
 <h2>Gespeicherte Events</h2><div id="hList"></div><button id="jAuf" style="width:100%;margin-top:14px;min-height:52px">Jahresübersicht</button>
+<h2>Zugtermine</h2><p class="mut">Sie erscheinen auf der Webseite nur für Schützen mit Passwort.</p><div id="zList"></div>
+<form id="zForm" style="background:var(--soft);border-radius:12px;padding:6px 14px 14px;margin-top:14px"><div style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:0 10px"><div><label for="zDat">Datum</label><input id="zDat" type="date"></div><div><label for="zZeit">Uhrzeit</label><input id="zZeit" type="time"></div></div><label for="zName">Titel</label><input id="zName" maxlength="80" autocomplete="off" placeholder="z. B. Zugabend"><label for="zOrt">Ort oder Hinweis</label><input id="zOrt" maxlength="120" autocomplete="off"><p id="zErr" class="rot" role="alert" style="margin:6px 0 0"></p><div class="row" style="margin-top:10px"><button id="zOk" class="pri">Termin speichern</button><button type="button" id="zAb" hidden>Abbrechen</button></div></form>
 <details id="hWeg" style="margin-top:22px" hidden><summary style="min-height:44px;cursor:pointer;font-weight:600"></summary><div></div></details>
 </section>
 
@@ -195,7 +197,7 @@ const komma=c=>(c/100).toFixed(2).replace('.',',');
 const pad=n=>String(n).padStart(2,'0'),heute=(d=new Date())=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const dat=t=>t.split('-').reverse().join('.'),uhr=t=>{const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes())};
 const neu=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const COL=['mitglieder','getraenke','buchungen','ausgaben','kasse','protokoll','termine','karten'],KEY='rheinfloeten-ausstehend';
+const COL=['mitglieder','getraenke','buchungen','ausgaben','kasse','protokoll','termine','karten','zugtermine'],KEY='rheinfloeten-ausstehend';
 
 /* Speicher: base = Stand der Datenbank, aus = noch nicht bestätigte Änderungen (überlebt Neuladen) */
 const base=Object.fromEntries(COL.map(c=>[c,{}])),da=new Set();
@@ -347,11 +349,22 @@ const planeStand=()=>{clearTimeout(sT);sT=setTimeout(veroeffentliche,1200)};
 function oeffStand(){
   const A=alle().filter(e=>!e.x&&!(D.termine[e.p]?.weg&&D.termine[e.p]?.eigen)),zahl=l=>l.filter(e=>e.a==='g').length;
   const events=termine().map(t=>{const P=A.filter(topf(t.id));return{id:t.id,n:t.name,d:t.datum,o:t.ort||'',p:mitVon(t.id).map(m=>{const k=P.filter(e=>e.m===m.id);return{n:m.name,s:sum(k),g:zahl(k.filter(e=>e.p===t.id)),w:m.weg}}).filter(x=>!x.w||x.s||x.g).map(({n,s,g})=>({n,s,g}))}});
-  return{events}}
+  return{events,zug:zugT().filter(z=>z.datum>=heute()).map(z=>[z.datum,z.name,z.zeit||'',z.ort||''])}}
+/* Zugtermine: intern, erscheinen auf der Webseite nur nach Anmeldung */
+const zugT=()=>liste('zugtermine').filter(z=>!z.weg).sort((a,b)=>(a.datum+(a.zeit||'')).localeCompare(b.datum+(b.zeit||'')));let zId=null;
+const zLeer=()=>{zId=null;for(const i of['zDat','zZeit','zName','zOrt'])$(i).value='';$('zErr').textContent='';$('zOk').textContent='Termin speichern';$('zAb').hidden=true};
+function zugZeig(){$('zList').innerHTML=zugT().map(z=>`<div class="z"><span class="${z.datum<heute()?'mut':''}"><b>${esc(z.name)}</b><small>${esc(wtag(z.datum))}${z.zeit?', '+esc(z.zeit)+' Uhr':''}${z.ort?'<br>'+esc(z.ort):''}</small></span><span class="row" style="flex-wrap:nowrap;gap:6px"><button data-ze="${esc(z.id)}">Ändern</button><button data-zl="${esc(z.id)}">Löschen</button></span></div>`).join('')||'<p class="mut">Noch keine Zugtermine eingetragen.</p>'}
+$('zForm').onsubmit=e=>{e.preventDefault();const d=$('zDat').value,n=$('zName').value.trim();if(!d||!n)return $('zErr').textContent='Bitte Datum und Titel eintragen.';
+  const neuT=!zId;schreibe(['zugtermine/'+(zId||neu()),{datum:d,zeit:$('zZeit').value,name:n,ort:$('zOrt').value.trim(),weg:false}]);zLeer();toast(neuT?'Termin gespeichert':'Termin geändert')};
+$('zAb').onclick=zLeer;
+$('zList').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.ze||b.dataset.zl,z=D.zugtermine[i];
+  if(b.dataset.zl){schreibe(['zugtermine/'+i,{weg:true}]);if(zId===i)zLeer();return toast(z.name+' gelöscht',()=>schreibe(['zugtermine/'+i,{weg:false}]))}
+  zId=i;$('zDat').value=z.datum;$('zZeit').value=z.zeit||'';$('zName').value=z.name;$('zOrt').value=z.ort||'';$('zOk').textContent='Änderung speichern';$('zAb').hidden=false;$('zName').focus()};
 async function veroeffentliche(){
   if(!db||lese||aus.length||da.size<COL.length)return;const o=oeffStand(),j=JSON.stringify(o);if(j===sAlt)return;
   try{await db.doc('oeffentlich/stand').set({json:JSON.stringify({t:Date.now(),...o})});sAlt=j}catch{sT=setTimeout(veroeffentliche,15000)}}
 function home(){
+  zugZeig();
   $('kopf').textContent=lese?'Wähle ein Event aus.':'Lege ein Event an oder öffne ein gespeichertes.';
   if(!$('hDat').value||$('hDat').dataset.auto===$('hDat').value)$('hDat').value=$('hDat').dataset.auto=heute();
   const ko='<option value="">Keine, neue Karte später hinzufügen</option>'+karten().map(k=>`<option value="${esc(k.id)}">${esc(k.name)}, ${anz(k.g.length)}</option>`).join(''),kS=$('hKarte');$('hK').hidden=!karten().length;if(kS.dataset.o!==ko){const w=kS.value;kS.innerHTML=ko;kS.dataset.o=ko;kS.value=w;if(kS.selectedIndex<0)kS.value=''}
