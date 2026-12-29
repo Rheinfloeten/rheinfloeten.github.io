@@ -169,13 +169,14 @@ function uni(i){const u=UNI[i];drueck('u'+i,'u'+(1-i));$('uBild').setAttribute('
 $('u0').onclick=()=>uni(0);$('u1').onclick=()=>uni(1);uni(0);
 
 /* Getränkekasse, nur lesen. Quelle ist ein einziges Dokument, das die Kasse nach jeder Buchung schreibt. */
-const FB=window.RHEINFLOETEN?.firebase;let K=null,wahl='alle',letzter='';
+const FB=window.RHEINFLOETEN?.firebase;let K=null,wahl='',letzter='';
 const datum=s=>{const d=tag(s);return`${TAG[d.getDay()]}, ${d.getDate()}. ${MON[d.getMonth()]} ${d.getFullYear()}`};
 function kasse(){
-  if(!K)return;const E=K.events||[];if(wahl!=='alle'&&!E.some(e=>e.id===wahl))wahl='alle';
-  $('kWahl').innerHTML=[{id:'alle',n:'Gesamtstand'},...E].map(e=>`<button data-e="${esc(e.id)}" aria-pressed="${e.id===wahl}">${esc(e.n)}</button>`).join('');
-  const e=E.find(x=>x.id===wahl),P=e?e.p:K.gesamt||[],g=P.reduce((s,x)=>s+x.g,0),gut=P.reduce((s,x)=>s+Math.max(0,x.s),0),sch=P.reduce((s,x)=>s+Math.min(0,x.s),0),st=new Date(K.t);
-  $('kInfo').textContent=(e?datum(e.d)+(e.o?', '+e.o:'')+'. ':'Alle Events zusammen. ')+(FB?'':'Vorschau, ')+`Stand ${st.toLocaleDateString('de-DE')}, ${st.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})} Uhr`;
+  if(!K)return;const E=K.events||[];if(!E.length){$('kWahl').innerHTML=$('kInh').innerHTML='';$('kInfo').textContent='Es gibt noch kein Event.';return}
+  if(!E.some(e=>e.id===wahl))wahl=E[0].id;
+  $('kWahl').innerHTML=E.map(e=>`<button data-e="${esc(e.id)}" aria-pressed="${e.id===wahl}">${esc(e.n)}</button>`).join('');
+  const e=E.find(x=>x.id===wahl),P=e.p,g=P.reduce((s,x)=>s+x.g,0),gut=P.reduce((s,x)=>s+Math.max(0,x.s),0),sch=P.reduce((s,x)=>s+Math.min(0,x.s),0),st=new Date(K.t);
+  $('kInfo').textContent=datum(e.d)+(e.o?', '+e.o:'')+'. '+(FB?'':'Vorschau, ')+`Stand ${st.toLocaleDateString('de-DE')}, ${st.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})} Uhr`;
   $('kInh').innerHTML=P.length?`<div class="kopfz num"><div><b>${g}</b><span>${g===1?'Getränk':'Getränke'}</span></div><div><b class="pos">${eur(gut)}</b><span>Guthaben</span></div><div><b class="neg">${eur(-sch)}</b><span>Schulden</span></div></div><ul class="leute num">${P.map(x=>`<li><b>${esc(x.n)}</b><b class="${x.s<0?'neg':x.s>0?'pos':''}">${eur(Math.abs(x.s))}</b><small>${+x.g} ${x.g===1?'Getränk':'Getränke'}</small><small>${x.s<0?'Schulden':x.s>0?'Guthaben':'ausgeglichen'}</small></li>`).join('')}</ul>`:'<p>Für dieses Event gibt es noch keine Buchungen.</p>'}
 $('kWahl').onclick=e=>{const b=e.target.closest('[data-e]');if(b){wahl=b.dataset.e;kasse();$('kWahl').querySelector('[aria-pressed=true]').focus()}};
 /* Anmeldung mit dem gemeinsamen Passwort. Auf dem Handy bleibt nur ein Erneuerungsschlüssel gespeichert, nie das Passwort. */

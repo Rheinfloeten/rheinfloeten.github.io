@@ -347,8 +347,7 @@ const planeStand=()=>{clearTimeout(sT);sT=setTimeout(veroeffentliche,1200)};
 function oeffStand(){
   const A=alle().filter(e=>!e.x&&!(D.termine[e.p]?.weg&&D.termine[e.p]?.eigen)),zahl=l=>l.filter(e=>e.a==='g').length;
   const events=termine().map(t=>{const P=A.filter(topf(t.id));return{id:t.id,n:t.name,d:t.datum,o:t.ort||'',p:mitVon(t.id).map(m=>{const k=P.filter(e=>e.m===m.id);return{n:m.name,s:sum(k),g:zahl(k.filter(e=>e.p===t.id)),w:m.weg}}).filter(x=>!x.w||x.s||x.g).map(({n,s,g})=>({n,s,g}))}});
-  const G={};for(const e of A){const n=D.mitglieder[e.m]?.name||'Unbekannt',x=G[norm(n)]??={n,s:0,g:0};x.s+=e.b;if(e.a==='g')x.g++}
-  return{events,gesamt:Object.values(G).filter(x=>x.s||x.g).sort((a,b)=>String(a.n).localeCompare(String(b.n),'de'))}}
+  return{events}}
 async function veroeffentliche(){
   if(!db||lese||aus.length||da.size<COL.length)return;const o=oeffStand(),j=JSON.stringify(o);if(j===sAlt)return;
   try{await db.doc('oeffentlich/stand').set({json:JSON.stringify({t:Date.now(),...o})});sAlt=j}catch{sT=setTimeout(veroeffentliche,15000)}}
