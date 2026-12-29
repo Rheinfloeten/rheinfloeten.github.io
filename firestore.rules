@@ -1,0 +1,20 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function kassenwart() {
+      return request.auth != null
+        && request.auth.uid == '1Kfmb2nfRIbevqwMO09bHLrL4L83';
+    }
+    function zug() {
+      return request.auth != null
+        && request.auth.token.email == 'zug@rheinfloeten.github.io';
+    }
+    match /oeffentlich/stand {
+      allow get: if zug() || kassenwart();
+      allow write: if kassenwart();
+    }
+    match /{sammlung}/{eintrag} {
+      allow read, write: if kassenwart();
+    }
+  }
+}

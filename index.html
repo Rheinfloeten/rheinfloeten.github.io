@@ -79,9 +79,10 @@ h1{font-size:clamp(23px,4.4vw,38px)}#tage{font:800 clamp(82px,21vw,190px)/.86 Ro
 #kasse{background:light-dark(#edf6ef,#0d2416)}.wahl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
 .kopfz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-block:2px solid var(--ink);padding:14px 0;margin-bottom:6px}.kopfz b{display:block;font:800 clamp(26px,6vw,42px)/1 Rokkitt,serif}.kopfz span{font-size:15px;color:var(--mut)}
 .leute{list-style:none;margin:0;padding:0;columns:2 340px;column-gap:48px}.leute li{break-inside:avoid;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:12px 0;border-bottom:1px solid var(--line)}
-.leute b{font-size:20px;line-height:1.25}.leute small{font-size:15px;color:var(--mut)}.leute li>:nth-child(even){text-align:right}.neg{color:var(--rot)}.pos{color:var(--plus)}
+.leute b{font-size:20px;line-height:1.25}.leute small{font-size:15px;color:var(--mut)}.leute li>:nth-child(even){text-align:right}#kForm label{display:block;font-weight:600;margin-bottom:6px}#kForm div{display:flex;flex-wrap:wrap;gap:10px}#kForm input{font:inherit;min-height:48px;flex:1 1 220px;max-width:340px;padding:8px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:inherit}#kForm button{border-radius:12px;background:var(--gruen);border-color:var(--gruen);color:#fff}
+.neg{color:var(--rot)}.pos{color:var(--plus)}
 </style>
-<section class="band" id="kasse"><div class="in"><h2>Getränkekasse</h2><div class="wahl" id="kWahl" role="group" aria-label="Event auswählen"></div><p id="kInfo" class="mut" role="status">Der Stand wird geladen …</p><div id="kInh"></div></div></section>
+<section class="band" id="kasse"><div class="in"><h2>Getränkekasse</h2><div class="wahl" id="kWahl" role="group" aria-label="Event auswählen"></div><p id="kInfo" class="mut" role="status">Der Stand wird geladen …</p><form id="kForm" hidden><input type="text" name="username" autocomplete="username" value="Rheinflöten" hidden><label for="kPass">Passwort des Zuges</label><div><input id="kPass" type="password" autocomplete="current-password" required><button>Kassenstand anzeigen</button></div></form><div id="kInh"></div></div></section>
 
 <style>
 .uni{display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:clamp(20px,5vw,64px);align-items:center}.uni svg{width:100%;height:auto;display:block;background:var(--blau);border-radius:16px}
@@ -167,7 +168,7 @@ function uni(i){const u=UNI[i];drueck('u'+i,'u'+(1-i));$('uBild').setAttribute('
   $('uList').innerHTML=u.l.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}
 $('u0').onclick=()=>uni(0);$('u1').onclick=()=>uni(1);uni(0);
 
-/* Getränkekasse, nur lesen. Quelle ist ein einziges öffentliches Dokument, das die Kasse nach jeder Buchung schreibt. */
+/* Getränkekasse, nur lesen. Quelle ist ein einziges Dokument, das die Kasse nach jeder Buchung schreibt. */
 const FB=window.RHEINFLOETEN?.firebase;let K=null,wahl='alle',letzter='';
 const datum=s=>{const d=tag(s);return`${TAG[d.getDay()]}, ${d.getDate()}. ${MON[d.getMonth()]} ${d.getFullYear()}`};
 function kasse(){
@@ -177,12 +178,26 @@ function kasse(){
   $('kInfo').textContent=(e?datum(e.d)+(e.o?', '+e.o:'')+'. ':'Alle Events zusammen. ')+(FB?'':'Vorschau, ')+`Stand ${st.toLocaleDateString('de-DE')}, ${st.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})} Uhr`;
   $('kInh').innerHTML=P.length?`<div class="kopfz num"><div><b>${g}</b><span>${g===1?'Getränk':'Getränke'}</span></div><div><b class="pos">${eur(gut)}</b><span>Guthaben</span></div><div><b class="neg">${eur(-sch)}</b><span>Schulden</span></div></div><ul class="leute num">${P.map(x=>`<li><b>${esc(x.n)}</b><b class="${x.s<0?'neg':x.s>0?'pos':''}">${eur(Math.abs(x.s))}</b><small>${+x.g} ${x.g===1?'Getränk':'Getränke'}</small><small>${x.s<0?'Schulden':x.s>0?'Guthaben':'ausgeglichen'}</small></li>`).join('')}</ul>`:'<p>Für dieses Event gibt es noch keine Buchungen.</p>'}
 $('kWahl').onclick=e=>{const b=e.target.closest('[data-e]');if(b){wahl=b.dataset.e;kasse();$('kWahl').querySelector('[aria-pressed=true]').focus()}};
+/* Anmeldung mit dem gemeinsamen Passwort. Auf dem Handy bleibt nur ein Erneuerungsschlüssel gespeichert, nie das Passwort. */
+const MERK='rheinfloeten-zug';let merk='',tok='',bis=0;try{merk=localStorage.getItem(MERK)||''}catch{}
+const setz=r=>{merk=r;try{r?localStorage.setItem(MERK,r):localStorage.removeItem(MERK)}catch{}};
+const post=(u,b)=>fetch(u+'?key='+FB.apiKey,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(b)});
+const frage=t=>{K=null;letzter='';tok='';$('kWahl').innerHTML=$('kInh').innerHTML='';$('kForm').hidden=false;$('kInfo').textContent=t};
 async function lade(){
   try{let j;
-    if(FB){const r=await fetch(`https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents/oeffentlich/stand?key=${FB.apiKey}`,{cache:'no-store'});if(r.status===404){if(!K)$('kInfo').textContent='Die Kasse hat noch keinen Stand veröffentlicht.';return}if(!r.ok)throw r.status;j=(await r.json()).fields.json.stringValue}
+    if(FB){
+      if(!merk)return frage('Nur für die Rheinflöten. Du gibst das Passwort einmal ein, danach merkt sich dein Handy die Anmeldung.');
+      if(!tok||Date.now()>bis){const r=await post('https://securetoken.googleapis.com/v1/token',{grant_type:'refresh_token',refresh_token:merk});if(r.status===400){setz('');return frage('Bitte gib das Passwort noch einmal ein.')}if(!r.ok)throw r.status;const d=await r.json();tok=d.id_token;bis=Date.now()+(d.expires_in-120)*1e3;setz(d.refresh_token)}
+      const r=await fetch(`https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents/oeffentlich/stand`,{cache:'no-store',headers:{Authorization:'Bearer '+tok}});
+      $('kForm').hidden=true;if(r.status===401)tok='';if(r.status===404||r.status===403){if(!K)$('kInfo').textContent='Der Kassenstand wird gerade eingerichtet und steht bald hier.';return}if(!r.ok)throw r.status;j=(await r.json()).fields.json.stringValue}
     else{const r=await fetch('vorschau.json').catch(()=>null);if(!r?.ok){$('kInfo').textContent='Der Kassenstand wird gerade eingerichtet und steht bald hier.';return}j=await r.text()}
     if(j!==letzter){letzter=j;K=JSON.parse(j);kasse()}
   }catch{if(!K)$('kInfo').textContent='Der Stand ist gerade nicht erreichbar. Bitte später noch einmal öffnen.'}}
-lade();if(FB){$('wart').hidden=false;setInterval(()=>{if(!document.hidden)lade()},20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)lade()})}
+$('kForm').onsubmit=async e=>{e.preventDefault();$('kInfo').textContent='Einen Moment …';
+  try{const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+FB.apiKey,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:window.RHEINFLOETEN.zug,password:$('kPass').value,returnSecureToken:true})}),d=await r.json();
+    if(!r.ok)return $('kInfo').textContent=/TOO_MANY/.test(d.error?.message)?'Zu viele Versuche. Bitte warte ein paar Minuten.':'Das Passwort stimmt nicht.';
+    setz(d.refreshToken);tok=d.idToken;bis=Date.now()+(d.expiresIn-120)*1e3;$('kPass').value='';lade()
+  }catch{$('kInfo').textContent='Keine Verbindung. Bitte versuche es noch einmal.'}};
+lade();if(FB){$('wart').hidden=false;setInterval(()=>{if(!document.hidden&&merk)lade()},20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&merk)lade()})}
 }</script>
 </body></html>
