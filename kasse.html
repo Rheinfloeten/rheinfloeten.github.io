@@ -49,6 +49,7 @@ header p{margin:4px 0 0;font-weight:500}header b{font-size:20px}
 <h2>Gespeicherte Events</h2><div id="hList"></div><button id="jAuf" style="width:100%;margin-top:14px;min-height:52px">Jahresübersicht</button>
 <h2>Zugtermine</h2><p class="mut">Sie erscheinen auf der Webseite nur für Schützen mit Passwort.</p><div id="zList"></div>
 <form id="zForm" style="background:var(--soft);border-radius:12px;padding:6px 14px 14px;margin-top:14px"><div style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:0 10px"><div><label for="zDat">Datum</label><input id="zDat" type="date"></div><div><label for="zZeit">Uhrzeit</label><input id="zZeit" type="time"></div></div><label for="zName">Titel</label><input id="zName" maxlength="80" autocomplete="off" placeholder="z. B. Zugabend"><label for="zOrt">Ort oder Hinweis</label><input id="zOrt" maxlength="120" autocomplete="off"><p id="zErr" class="rot" role="alert" style="margin:6px 0 0"></p><div class="row" style="margin-top:10px"><button id="zOk" class="pri">Termin speichern</button><button type="button" id="zAb" hidden>Abbrechen</button></div></form>
+<details id="zMehr" style="margin-top:12px"><summary style="min-height:44px;cursor:pointer;font-weight:600">Mehrere Termine einfügen</summary><label for="zText">Ein Termin pro Zeile: Datum | Uhrzeit | Titel | Ort</label><textarea id="zText" rows="6" placeholder="31.12.2026 | 11:00 | Zugabend | Ort"></textarea><p id="zTErr" class="rot" role="alert" style="margin:6px 0"></p><button type="button" id="zTOk" class="pri">Alle speichern</button></details>
 <details id="hWeg" style="margin-top:22px" hidden><summary style="min-height:44px;cursor:pointer;font-weight:600"></summary><div></div></details>
 </section>
 
@@ -357,6 +358,13 @@ function zugZeig(){$('zList').innerHTML=zugT().map(z=>`<div class="z"><span clas
 $('zForm').onsubmit=e=>{e.preventDefault();const d=$('zDat').value,n=$('zName').value.trim();if(!d||!n)return $('zErr').textContent='Bitte Datum und Titel eintragen.';
   const neuT=!zId;schreibe(['zugtermine/'+(zId||neu()),{datum:d,zeit:$('zZeit').value,name:n,ort:$('zOrt').value.trim(),weg:false}]);zLeer();toast(neuT?'Termin gespeichert':'Termin geändert')};
 $('zAb').onclick=zLeer;
+/* Gleicher Tag und gleicher Titel: vorhandener Termin wird aktualisiert statt doppelt angelegt */
+$('zTOk').onclick=()=>{const ops=[];for(const l of $('zText').value.split('\n').map(x=>x.trim()).filter(Boolean)){
+    const[d,z='',n='',...o]=l.split('|').map(x=>x.trim()),m=d.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/),t=m&&m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0'),D0=t&&new Date(t+'T12:00');
+    if(!m||!n||z&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(z)||D0.getDate()!==+m[1]||D0.getMonth()+1!==+m[2])return $('zTErr').textContent='Diese Zeile passt nicht: '+l;
+    const a=zugT().find(x=>x.datum===t&&norm(x.name)===norm(n));ops.push(['zugtermine/'+(a?.id||neu()),{datum:t,zeit:z,name:n,ort:o.join(' | '),weg:false}])}
+  if(!ops.length)return $('zTErr').textContent='Bitte zuerst Termine einfügen.';
+  schreibe(...ops);$('zText').value='';$('zTErr').textContent='';$('zMehr').open=false;toast(ops.length===1?'1 Termin gespeichert':ops.length+' Termine gespeichert')};
 $('zList').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.ze||b.dataset.zl,z=D.zugtermine[i];
   if(b.dataset.zl){schreibe(['zugtermine/'+i,{weg:true}]);if(zId===i)zLeer();return toast(z.name+' gelöscht',()=>schreibe(['zugtermine/'+i,{weg:false}]))}
   zId=i;$('zDat').value=z.datum;$('zZeit').value=z.zeit||'';$('zName').value=z.name;$('zOrt').value=z.ort||'';$('zOk').textContent='Änderung speichern';$('zAb').hidden=false;$('zName').focus()};

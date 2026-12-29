@@ -169,7 +169,7 @@ $('zug').innerHTML=Array.from({length:13},(_,i)=>`<use href="#uni" transform="tr
 
 function termine(){
   const h=new Date();h.setHours(0,0,0,0);
-  const N=[...GILDE,...ZUG].filter(t=>!t[4]&&tag(t[5]||t[0])>=h).sort((a,b)=>a[0]<b[0]?-1:1).slice(0,2);
+  const gl=(a,b)=>a[0]===b[0]&&a[1].toLowerCase()===b[1].toLowerCase(),N=[...GILDE.filter(t=>!ZUG.some(z=>gl(z,t))),...ZUG].filter(t=>!t[4]&&tag(t[5]||t[0])>=h).sort((a,b)=>a[0]<b[0]?-1:1).slice(0,2);
   $('naechste').innerHTML=N.map(t=>{const d=tag(t[0]);return`<article class="ter"><time datetime="${t[0]}">${TAG[d.getDay()].slice(0,2)}<b>${d.getDate()}.</b>${MON[d.getMonth()]}</time><div><h3>${esc(t[1])}</h3><p>${t[2]?esc(t[2])+' Uhr':'Uhrzeit folgt'}${t[3]?'<br>'+esc(t[3]):''}</p></div></article>`}).join('')||'<p>Die neuen Termine folgen, sobald der nächste Gildekalender da ist.</p>';
   const Z=ZUG.filter(t=>tag(t[0])>=h);$('zugAlle').innerHTML=Z.length?`<h3>Unsere Zugtermine</h3><ul>${Z.map(t=>{const d=tag(t[0]);return`<li><b class="num">${TAG[d.getDay()].slice(0,2)} ${d.getDate()}. ${MON[d.getMonth()].slice(0,3)}${MON[d.getMonth()].length>3?'.':''} ${d.getFullYear()}</b><span>${esc(t[1])}<small>${esc([t[2]&&t[2]+' Uhr',t[3]].filter(Boolean).join(', '))}</small></span></li>`}).join('')}</ul>`:'';
   const nur=$('f1').getAttribute('aria-pressed')==='true';
