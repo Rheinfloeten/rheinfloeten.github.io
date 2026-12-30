@@ -6,7 +6,7 @@ box.innerHTML=`<style>#tor{position:fixed;inset:0;z-index:50;background:var(--bg
 <div><img src="logo.png" alt="Wappen der Rheinflöten" width="480" height="594"><h1>Getränkekasse</h1><p id="torT" role="status">Wird geladen …</p>
 <form id="torF" hidden><label for="torM">E-Mail</label><input id="torM" type="email" autocomplete="username" required><label for="torP">Passwort</label><input id="torP" type="password" autocomplete="current-password" required><button class="pri">Anmelden</button><button type="button" id="torV">Passwort vergessen</button></form>
 <div id="torI" hidden><p>Wähle die Datei „kassendaten.json“ aus, um alle Events und Buchungen zu übernehmen.</p><label for="torD">Datei</label><input id="torD" type="file" accept=".json,application/json"><button id="torN" type="button">Ohne alte Daten starten</button></div>
-<p style="margin-top:22px"><a href="index.html" style="color:var(--link)">Zur Webseite</a></p></div>`;
+<p style="margin-top:22px"><a href="index.html" style="color:var(--link)">Zur Webseite</a></p><p><a href="impressum.html" style="color:var(--link)">Impressum</a> &nbsp; <a href="datenschutz.html" style="color:var(--link)">Datenschutz</a></p></div>`;
 document.body.append(box);
 const $=i=>document.getElementById(i),sag=t=>$('torT').textContent=t;
 let bereit;const wenn=new Promise(r=>bereit=r);
