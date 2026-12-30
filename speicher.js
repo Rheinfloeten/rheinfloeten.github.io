@@ -1,6 +1,6 @@
 /* Verbindet die Getränkekasse mit Firebase: Anmeldung, Speichern und einmalige Übernahme der alten Daten. */
 (()=>{
-const C=window.RHEINFLOETEN,COL=['mitglieder','getraenke','buchungen','ausgaben','kasse','protokoll','termine','karten'];
+const C=window.RHEINFLOETEN,COL=['mitglieder','getraenke','buchungen','ausgaben','kasse','protokoll','termine','karten','zugtermine'];
 const box=document.createElement('div');box.id='tor';
 box.innerHTML=`<style>#tor{position:fixed;inset:0;z-index:50;background:var(--bg);overflow:auto;padding:32px 16px}#tor>div{max-width:420px;margin:auto}#tor img{width:120px;height:auto;display:block;margin-bottom:18px}#tor h1{font-size:34px}#tor button{width:100%;margin-top:14px;min-height:52px}</style>
 <div><img src="logo.png" alt="Wappen der Rheinflöten" width="480" height="594"><h1>Getränkekasse</h1><p id="torT" role="status">Wird geladen …</p>

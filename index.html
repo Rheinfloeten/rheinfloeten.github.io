@@ -4,8 +4,9 @@
 <meta name="claude:search" content="Webseite des Schützenzugs Rheinflöten aus der Schützengilde Neuss. Zeigt einen Countdown zum Neusser Bürger-Schützenfest, die nächsten zwei Termine, den Link zu Spond, den Stand der Getränkekasse zum Ansehen, die Uniform und den Gildekalender 2027. Grün und Gold mit Zugwappen. Auch: Vereinsseite, Zugseite, Kirmes.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta property="og:title" content="Schützenzug Rheinflöten"><meta property="og:description" content="Termine, Countdown, Getränkekasse und Uniform">
-<link rel="icon" href="logo.png">
+<meta name="description" content="Countdown zum Neusser Bürger-Schützenfest, Uniform und Gildekalender">
+<meta property="og:type" content="website"><meta property="og:url" content="https://rheinfloeten.github.io/"><meta property="og:locale" content="de_DE"><meta property="og:title" content="Schützenzug Rheinflöten"><meta property="og:description" content="Countdown zum Neusser Bürger-Schützenfest, Uniform und Gildekalender"><meta property="og:image" content="https://rheinfloeten.github.io/vorschau.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Wappen der Rheinflöten zwischen Zuschauern und Schützen"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="symbol-192.png"><link rel="apple-touch-icon" href="symbol-180.png"><link rel="manifest" href="app.webmanifest"><meta name="theme-color" content="#007a35"><meta name="apple-mobile-web-app-title" content="Rheinflöten">
 <style>
 @font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(fonts/barlow-400.woff2)}
 @font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(fonts/barlow-600.woff2)}
@@ -59,7 +60,7 @@ body[data-m=""]>:is(nav,header,main,footer){display:none}body:not([data-m=""])>.
 <style>
 .start{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:100dvh;min-height:540px;overflow:hidden}
 .start>button{position:relative;border:0;border-radius:0;padding:0;overflow:hidden;color:#fff;background:#007a35}.start>button:first-of-type{background:#9fd0f0;color:#0b2a1a}
-.start svg{position:absolute;inset:0;width:100%;height:100%}.start .oben{height:clamp(90px,17vh,170px)}.start .unten{top:auto;height:50%}.start>button:focus-visible{outline-offset:-6px;outline-color:#ffc400;outline-width:5px}
+.start svg{position:absolute;inset:0;width:100%;height:100%}.start .oben{height:clamp(90px,17vh,170px)}.start .unten{top:auto;height:50%;overflow:visible}.start>button:focus-visible{outline-offset:-6px;outline-color:#ffc400;outline-width:5px}
 .start .t{position:absolute;inset:clamp(180px,33vh,320px) 0 auto;padding:0 12px;font:800 clamp(25px,3.4vw,54px)/1.04 Rokkitt,Rockwell,serif}.start .t i{display:table;margin:14px auto 0;padding:9px 20px;border-radius:99px;background:#ffc400;color:#1c1a00;font:700 17px/1.4 Barlow,sans-serif}
 .start>img{position:absolute;z-index:2;top:clamp(16px,3vh,34px);left:50%;translate:-50%;height:clamp(150px,27vh,260px);width:auto;pointer-events:none;filter:drop-shadow(0 8px 14px #0006)}
 .start::before{content:"";position:absolute;z-index:1;inset:0 auto 0 50%;width:8px;margin-left:-4px;background:#ffc400}
@@ -94,7 +95,7 @@ h1{font-size:clamp(23px,4.4vw,38px)}#tage{font:800 clamp(82px,21vw,190px)/.86 Ro
 .zwei{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-bottom:22px}
 .ter{display:grid;grid-template-columns:104px minmax(0,1fr);border-radius:16px;overflow:hidden;background:var(--blau)}
 .ter time{background:var(--gelb);color:#1c1a00;text-align:center;padding:16px 6px;font-weight:600;line-height:1.2}.ter time b{display:block;font:800 60px/.95 Rokkitt,serif}
-.ter div{padding:16px 18px}.ter p{margin:6px 0 0}#zugAlle{margin-bottom:22px}#zugAlle ul{list-style:none;margin:8px 0 0;padding:0}#zugAlle li{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}#zugAlle small{display:block;font-size:15px;color:var(--mut)}@media(max-width:460px){.ter{grid-template-columns:86px minmax(0,1fr)}.ter div{padding:16px 12px}.ter h3{font-size:21px;hyphens:auto}.ter time b{font-size:50px}}
+.ter div{padding:16px 18px}.ter p{margin:6px 0 0}.kal{white-space:nowrap}.ter .kal{margin-top:12px;border-color:transparent}.kal.k{width:44px;padding:0;font-size:24px;line-height:1;border-color:transparent;background:light-dark(#0000000d,#ffffff14)}#zugAlle{margin-bottom:22px}#zugAlle ul{list-style:none;margin:8px 0 0;padding:0}#zugAlle li{display:grid;grid-template-columns:128px minmax(0,1fr) 44px;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}#zugAlle small{display:block;font-size:15px;color:var(--mut)}@media(max-width:460px){.ter{grid-template-columns:86px minmax(0,1fr)}.ter div{padding:16px 12px}.ter h3{font-size:21px;hyphens:auto}.ter time b{font-size:50px}}
 </style>
 <section class="band nur-s" id="termine"><div class="in"><h2>Die nächsten Termine</h2><div class="zwei" id="naechste"></div><div id="zugAlle"></div>
 <p>Alle Zugtermine stehen in Spond. Dort sagst du auch zu oder ab.</p><a class="gold" id="spond" href="https://spond.com/landing" rel="noopener">Spond-App öffnen</a></div></section>
@@ -118,9 +119,9 @@ dl{margin:0}dl div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12
 
 <style>
 #kalender{background:var(--blau)}.mon{columns:3 270px;column-gap:40px}.mon section{break-inside:avoid;margin-bottom:24px}.mon h3{border-bottom:2px solid var(--ink);padding-bottom:5px}
-.mon ul{list-style:none;margin:0;padding:0}.mon li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px;padding:8px 0;line-height:1.35}.mon li>b{white-space:nowrap}.mon small{display:block;font-size:15px}.alt{opacity:.55}#kalender .wahl button{border-color:transparent}
+.mon ul{list-style:none;margin:0;padding:0}.mon li{display:grid;grid-template-columns:62px minmax(0,1fr) 44px;gap:8px;padding:8px 0;line-height:1.35}.mon li>b{white-space:nowrap}.mon small{display:block;font-size:15px}.alt{opacity:.55}#kalender .wahl button{border-color:transparent}
 </style>
-<section class="band" id="kalender"><div class="in"><h2>Gildekalender 2027</h2><div class="wahl" role="group" aria-label="Termine filtern"><button id="f0" aria-pressed="true">Alle Termine</button><button id="f1" aria-pressed="false">Ohne Vorstand, Zugführer und Training</button></div><div class="mon" id="monate"></div></div></section>
+<section class="band" id="kalender"><div class="in"><h2>Gildekalender 2027</h2><div class="wahl" role="group" aria-label="Termine filtern"><button id="f0" aria-pressed="true">Alle Termine</button><button id="f1" aria-pressed="false">Ohne Vorstand, Zugführer und Training</button></div><p>Mit dem Plus speicherst du einen Termin in deinem Kalender.</p><div class="mon" id="monate"></div></div></section>
 
 <style>
 #fest{background:var(--gruen);color:#fff}.tage{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:6px 0 22px}.tage div{border-top:6px solid var(--gelb);padding-top:10px;font-weight:600;line-height:1.2}.tage b{display:block;font:800 clamp(38px,9vw,72px)/1 Rokkitt,serif}
@@ -128,7 +129,7 @@ dl{margin:0}dl div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12
 @media(max-width:460px){.tage div{font-size:15px}}
 </style>
 <section class="band" id="fest"><div class="in"><h2>Neusser Bürger-Schützenfest 2027</h2><div class="tage"><div><b>28.</b>Samstag</div><div><b>29.</b>Sonntag</div><div><b>30.</b>Montag</div><div><b>31.</b>Dienstag</div></div>
-<p class="nur-s">Unser Ablauf mit Antrittszeiten und Treffpunkten steht hier kurz vor dem Fest.</p><p>Mehr zum Fest: <a href="https://www.schuetzenfest-neuss.com/" target="_blank" rel="noopener">schuetzenfest-neuss.com</a></p><p>Unser Korps: <a href="https://schuetzengildeneuss.de/" target="_blank" rel="noopener">schuetzengildeneuss.de</a></p></div></section>
+<p><button class="kal" data-k="0" style="background:#fff;color:#00682d">In meinen Kalender</button></p><p class="nur-s">Unser Ablauf mit Antrittszeiten und Treffpunkten steht hier kurz vor dem Fest.</p><p>Mehr zum Fest: <a href="https://www.schuetzenfest-neuss.com/" target="_blank" rel="noopener">schuetzenfest-neuss.com</a></p><p>Unser Korps: <a href="https://schuetzengildeneuss.de/" target="_blank" rel="noopener">schuetzengildeneuss.de</a></p></div></section>
 </main>
 <footer><div class="in"><span>Schützenzug Rheinflöten, Schützengilde Neuss</span><a href="https://www.instagram.com/rheinfloeten/" target="_blank" rel="noopener">Instagram</a><a class="nur-s" href="kasse.html">Für den Kassenwart</a><a href="./" id="wechsel">Ansicht wechseln</a><a class="nur-s" href="./" id="ab">Abmelden</a></div></footer>
 
@@ -167,13 +168,27 @@ function uhr(){
 uhr();setInterval(uhr,30000);
 $('zug').innerHTML=Array.from({length:13},(_,i)=>`<use href="#uni" transform="translate(${i*92-52} ${i%2?6:0}) scale(.39)"/>`).join('');
 
+/* Termin in den eigenen Kalender: Android über Google Kalender, sonst als .ics-Datei. Ohne bekanntes Ende werden zwei Stunden angenommen. */
+let KAL=[];const FEST=['2027-08-28','Neusser Bürger-Schützenfest','','Neuss',0,'2027-08-31'];
+const knopf=(t,kurz)=>{const i=KAL.push(t)-1;return kurz?`<button class="kal k" data-k="${i}" aria-label="${esc(t[1])} in meinen Kalender" title="In meinen Kalender">+</button>`:`<button class="kal" data-k="${i}">In meinen Kalender</button>`};
+function kalender(t){
+  const p=n=>String(n).padStart(2,'0'),[y,m,d]=t[0].split('-').map(Number),so=mo=>{const x=new Date(Date.UTC(y,mo,31));return 31-x.getUTCDay()};
+  const sommer=(m>3||m===3&&d>=so(2))&&(m<10||m===10&&d<so(9)),utc=x=>x.toISOString().replace(/[-:]|\.\d+/g,'');let a,b,ganz=!t[2];
+  if(ganz){const e=(t[5]||t[0]).split('-').map(Number),n=new Date(Date.UTC(e[0],e[1]-1,e[2]+1));a=t[0].replace(/-/g,'');b=utc(n).slice(0,8)}
+  else{const[h,mi]=t[2].split(':').map(Number),s=new Date(Date.UTC(y,m-1,d,h-(sommer?2:1),mi));a=utc(s);b=utc(new Date(+s+72e5))}
+  if(/Android/i.test(navigator.userAgent))return open('https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:t[1],dates:a+'/'+b,location:t[3]||''}),'_blank','noopener');
+  const x=v=>String(v||'').replace(/[\\;,]/g,'\\$&').replace(/\r?\n/g,'\\n'),q=ganz?';VALUE=DATE':'';
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Rheinfloeten//Webseite//DE','BEGIN:VEVENT','UID:'+t[0]+'-'+t[1].toLowerCase().replace(/[^a-z0-9]+/g,'-')+'@rheinfloeten.github.io','DTSTAMP:'+utc(new Date()),'DTSTART'+q+':'+a,'DTEND'+q+':'+b,'SUMMARY:'+x(t[1]),'LOCATION:'+x(t[3]),'END:VEVENT','END:VCALENDAR',''].join('\r\n');
+  const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));l.download=t[1].replace(/[^\p{L}\d ]/gu,'')+'.ics';l.click();setTimeout(()=>URL.revokeObjectURL(l.href),6e4)}
+document.addEventListener('click',e=>{const b=e.target.closest('.kal');if(b)kalender(KAL[b.dataset.k])});
 function termine(){
+  KAL=[FEST];
   const h=new Date();h.setHours(0,0,0,0);
   const gl=(a,b)=>a[0]===b[0]&&a[1].toLowerCase()===b[1].toLowerCase(),N=[...GILDE.filter(t=>!ZUG.some(z=>gl(z,t))),...ZUG].filter(t=>!t[4]&&tag(t[5]||t[0])>=h).sort((a,b)=>a[0]<b[0]?-1:1).slice(0,2);
-  $('naechste').innerHTML=N.map(t=>{const d=tag(t[0]);return`<article class="ter"><time datetime="${t[0]}">${TAG[d.getDay()].slice(0,2)}<b>${d.getDate()}.</b>${MON[d.getMonth()]}</time><div><h3>${esc(t[1])}</h3><p>${t[2]?esc(t[2])+' Uhr':'Uhrzeit folgt'}${t[3]?'<br>'+esc(t[3]):''}</p></div></article>`}).join('')||'<p>Die neuen Termine folgen, sobald der nächste Gildekalender da ist.</p>';
-  const Z=ZUG.filter(t=>tag(t[0])>=h);$('zugAlle').innerHTML=Z.length?`<h3>Unsere Zugtermine</h3><ul>${Z.map(t=>{const d=tag(t[0]);return`<li><b class="num">${TAG[d.getDay()].slice(0,2)} ${d.getDate()}. ${MON[d.getMonth()].slice(0,3)}${MON[d.getMonth()].length>3?'.':''} ${d.getFullYear()}</b><span>${esc(t[1])}<small>${esc([t[2]&&t[2]+' Uhr',t[3]].filter(Boolean).join(', '))}</small></span></li>`}).join('')}</ul>`:'';
+  $('naechste').innerHTML=N.map(t=>{const d=tag(t[0]);return`<article class="ter"><time datetime="${t[0]}">${TAG[d.getDay()].slice(0,2)}<b>${d.getDate()}.</b>${MON[d.getMonth()]}</time><div><h3>${esc(t[1])}</h3><p>${t[2]?esc(t[2])+' Uhr':'Uhrzeit folgt'}${t[3]?'<br>'+esc(t[3]):''}</p>${knopf(t)}</div></article>`}).join('')||'<p>Die neuen Termine folgen, sobald der nächste Gildekalender da ist.</p>';
+  const Z=ZUG.filter(t=>tag(t[0])>=h);$('zugAlle').innerHTML=Z.length?`<h3>Unsere Zugtermine</h3><ul>${Z.map(t=>{const d=tag(t[0]);return`<li><b class="num">${TAG[d.getDay()].slice(0,2)} ${d.getDate()}. ${MON[d.getMonth()].slice(0,3)}${MON[d.getMonth()].length>3?'.':''} ${d.getFullYear()}</b><span>${esc(t[1])}<small>${esc([t[2]&&t[2]+' Uhr',t[3]].filter(Boolean).join(', '))}</small></span>${knopf(t,1)}</li>`}).join('')}</ul>`:'';
   const nur=$('f1').getAttribute('aria-pressed')==='true';
-  $('monate').innerHTML=MON.map((m,i)=>{const L=GILDE.filter(t=>tag(t[0]).getMonth()===i&&!(nur&&t[4]));return L.length?`<section><h3>${m}</h3><ul>${L.map(t=>{const d=tag(t[0]);return`<li class="${tag(t[5]||t[0])<h?'alt':''}"><b class="num">${TAG[d.getDay()].slice(0,2)} ${d.getDate()}.</b><span>${esc(t[1])}${t[2]||t[3]?`<small>${esc([t[2]&&t[2]+' Uhr',t[3]].filter(Boolean).join(', '))}</small>`:''}</span></li>`}).join('')}</ul></section>`:''}).join('')}
+  $('monate').innerHTML=MON.map((m,i)=>{const L=GILDE.filter(t=>tag(t[0]).getMonth()===i&&!(nur&&t[4]));return L.length?`<section><h3>${m}</h3><ul>${L.map(t=>{const d=tag(t[0]);return`<li class="${tag(t[5]||t[0])<h?'alt':''}"><b class="num">${TAG[d.getDay()].slice(0,2)} ${d.getDate()}.</b><span>${esc(t[1])}${t[2]||t[3]?`<small>${esc([t[2]&&t[2]+' Uhr',t[3]].filter(Boolean).join(', '))}</small>`:''}</span>${tag(t[5]||t[0])<h?'':knopf(t[5]?FEST:t,1)}</li>`}).join('')}</ul></section>`:''}).join('')}
 const drueck=(a,b)=>{$(a).setAttribute('aria-pressed',true);$(b).setAttribute('aria-pressed',false)};
 $('f0').onclick=()=>{drueck('f0','f1');termine()};$('f1').onclick=()=>{drueck('f1','f0');termine()};termine();
 
