@@ -13,6 +13,24 @@ service cloud.firestore {
       allow get: if zug() || kassenwart();
       allow write: if kassenwart();
     }
+    function vorstand() {
+      return request.auth != null
+        && get(/databases/$(database)/documents/vorstand_zugang/$(request.auth.uid)).data.aktiv == true;
+    }
+    function eigenerName() {
+      return request.resource.data.von == request.auth.uid;
+    }
+    match /vorstand_zugang/{eintrag} {
+      allow read: if vorstand();
+    }
+    match /vorstand_mitglieder/{eintrag} {
+      allow read, delete: if vorstand();
+      allow create, update: if vorstand() && eigenerName();
+    }
+    match /vorstand_auszeichnungen/{eintrag} {
+      allow read, delete: if vorstand();
+      allow create, update: if vorstand() && eigenerName();
+    }
     match /{sammlung}/{eintrag} {
       allow read, write: if kassenwart();
     }
